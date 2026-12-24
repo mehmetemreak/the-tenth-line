@@ -1,3 +1,5 @@
+**English** | [Türkçe](README.tr.md)
+
 # The tenth line
 
 **A very simple ancestor of today's AI learns to take sides in an imaginary war. Then it reads you.**
