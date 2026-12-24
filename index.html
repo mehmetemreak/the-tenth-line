@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The tenth line</title>
+<meta name="description" content="A very simple ancestor of today's AI learns to tell two sides of an imaginary war apart. Then it reads you. No background needed.">
+<meta property="og:title" content="The tenth line"><meta property="og:description" content="A very simple ancestor of today's AI learns to tell two sides of an imaginary war apart. Then it reads you. No background needed."><meta property="og:type" content="website"><meta property="og:url" content="https://mehmetemreak.github.io/the-tenth-line/"><meta property="og:image" content="https://mehmetemreak.github.io/the-tenth-line/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffd84d">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--a:#f6c3cc;--l:#0f3d3e;--y:#ffd84d;--ink:#101c1c;--pale:#fbe9ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(90deg,var(--a) 50%,var(--l) 50%);color:var(--ink);font:17px/1.5 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto}
+.y{background:var(--y);padding:clamp(24px,5vw,52px) max(16px,5vw)}
+h1,h2{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 .4em;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 .8em;max-width:62ch}
+button{font:600 17px/1 inherit;font-family:inherit;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--l);color:#fff;cursor:pointer}
+button:hover{background:#185557}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section id="read" hidden>
+<style>
+#list{display:grid;gap:18px;padding:30px 0 40px}
+#list div{width:50%;padding:0 max(16px,3vw)}
+#list .L{margin-left:50%;color:var(--pale)}
+#list .Z{width:min(76%,520px);margin:auto;background:var(--y);padding:16px 20px}
+#list p{margin:0;font-size:18px;line-height:1.35;font-weight:600}
+#list small{font-size:14px}#out>.in{padding-top:26px}#key{max-width:none;margin:0;background:var(--y);padding:0 max(16px,5vw) 28px}#key{padding-left:max(16px,5vw,calc(50% - 540px))}#list{padding-top:8px}
+form input{display:block;width:100%;max-width:62ch;min-height:48px;font:600 18px/1.3 "Rethink Sans",system-ui,sans-serif;padding:0 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);margin-bottom:14px}form span{margin-left:10px}
+</style>
+<div class="y"><div class="in"><h2 id="rh" tabindex="-1">Now it reads you</h2>
+<p>Give it three sentences, in English. Things you would really say work best. Nothing you type leaves this page.</p>
+<form id="f"><label for="s0">First</label><input id="s0" maxlength="300" autocomplete="off"><label for="s1">Second</label><input id="s1" maxlength="300" autocomplete="off"><label for="s2">Third</label><input id="s2" maxlength="300" autocomplete="off">
+<button>Put them on the line</button> <span id="fe" role="status"></span></form></div></div>
+<div id="out" hidden><p id="key">On the left you sound finished and orderly. On the right, familiar and still open. On the border, it can't tell.</p><div class="in"><div class="hd"><span>Atlantis</span><span>Lemuria</span></div><div id="list"></div></div>
+<div class="y"><div class="in"><h2 id="vh" tabindex="-1"></h2><p id="vb"></p><p id="vz"></p></div></div></div>
+</section>
+
+<section id="mach">
+<style>
+#band{min-height:330px;display:flex;align-items:center}#band .in{width:100%}
+details{margin-top:18px;max-width:66ch}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}details h3{margin:14px 0 2px;font-size:19px}details p{margin:0}
+#line{font-size:clamp(22px,3.6vw,34px);line-height:1.2;font-weight:800;margin:0 0 .5em;max-width:34ch;text-wrap:pretty}
+#line.long{font-size:clamp(19px,2.6vw,25px);max-width:46ch}
+#stat{min-height:3em;margin:0}
+label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;font:600 20px/1.35 "Rethink Sans",system-ui,sans-serif;padding:14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:92px;resize:vertical;display:block;margin-bottom:12px}
+#field{padding:26px 0 40px}
+.hd{display:grid;grid-template-columns:1fr 1fr;font-weight:800;font-size:clamp(26px,5vw,44px);line-height:1;margin-bottom:20px}
+.hd span,.r>span{padding:0 max(16px,3vw)}.hd span+span{color:var(--a);text-align:right}
+.r{display:grid;grid-template-columns:1fr 1fr;padding:7px 0 0;line-height:1.3;font-size:16px}
+.r b{color:var(--pale);font-weight:600;padding:0 max(16px,3vw);text-align:right}
+.r i{grid-column:1/3;height:12px;margin-top:5px;position:relative}
+.r i::before{content:"";position:absolute;inset:0 auto 0 calc(50% - var(--neg)*14%);width:calc((var(--neg) + var(--pos))*14%);background:var(--l);transition:all .45s}
+.r.p i::before{background:var(--a)}
+.r>span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);margin-right:9px;vertical-align:-1px}
+.r.on>span{font-weight:800}.r.on>span::before{background:var(--y);box-shadow:0 0 0 3px var(--ink)}
+#foot{background:var(--l);color:var(--pale);padding:28px max(16px,5vw) 40px}
+</style>
+<div class="y" id="band"><div class="in">
+<div id="intro"><h1>A machine that takes sides</h1>
+<p>This is a perceptron, an early and very simple ancestor of today's AI, and it learns by being wrong. You are about to watch it learn to tell two imaginary enemies apart, Atlantis and Lemuria, from nine sentences. Then it reads you.</p>
+<button id="go">Start the training</button>
+<details><summary>New to all this? Start here</summary>
+<h3>The machine</h3><p>It asks nine yes-or-no questions about a sentence. Each question has a weight, a number for how much a yes counts and towards which side. It adds up the weights of every yes. Above zero is Atlantis, below zero is Lemuria. When it gets one wrong, it shifts the weights a little. That is all learning means here.</p>
+<h3>The two sides</h3><p>Atlantis comes from Plato. Lemuria was proposed in 1864 by a zoologist, Philip Sclater, to explain why similar fossils turned up in Madagascar and in India, and occultists later gave it inhabitants. Neither place existed.</p>
+<h3>The war</h3><p>In the 1990s a group at Warwick University called the CCRU mixed philosophy with science fiction and number magic, and wrote about a hidden war over time, with Lemurians in it. This page borrows that idea and makes it simple. Here, Atlantis wants everything finished and filed. Lemuria keeps it open.</p>
+<h3>The winter</h3><p>Early AI promised more than it could do, and for years the money and the interest dried up. People call those stretches AI winters. This page has one, and you have to sit through it.</p>
+</details></div>
+<div id="show" hidden><p id="line"></p><p id="stat" role="status"></p></div>
+<div id="try" hidden><label for="txt">Put a sentence on the line, in English</label>
+<textarea id="txt" maxlength="600">i am not on either side</textarea><p id="res" role="status"></p></div>
+</div></div>
+<div class="in" id="field"><div class="hd"><span>Atlantis</span><span>Lemuria</span></div><div id="rows"></div></div>
+<div id="foot" hidden><div class="in"><p>The word “I” ended with no weight at all. Neither side ever said it, so the machine learned nothing about anyone who does.</p>
+<p>The nine inputs were picked by hand, once, before anything was scored, and never adjusted. Ten numbers trained on nine sentences know nothing about you. If it felt like a verdict anyway, you are in good company: in 1958 the New York Times reported that the Navy expected its perceptron to one day be conscious of its own existence.</p></div></div>
+</section>
+
+<style>#win{position:fixed;inset:0;background:#050808;color:#8fa3a3;display:grid;place-items:center;z-index:9;text-align:center;padding:24px}
+#win p{animation:f 3s 1.5s forwards}@keyframes f{to{opacity:0}}</style>
+<div id="win" hidden><p role="status">Winter. Nothing happens for nine seconds.</p></div>
+
+<script>{
+const $=i=>document.getElementById(i);
+// y = 1 is Atlantis, -1 is Lemuria
+const war=[
+[1,"Let There Be A First. from the first, a second. from the second, obedience."],
+[-1,"we were not before you. before is yours. we were beside, and you had no word for beside."],
+[1,"The Sequence Is Closed. what has occurred stays occurred. this is called order, and it is defended by being remembered."],
+[-1,"you remember it because we are still doing it."],
+[1,"The Enemy Shall Be Defined. a definition has an edge, an edge has a side, a side can be held."],
+[-1,"hold it then. each time you define us you do so in a slightly different tense. we live in the difference."],
+[1,"Victory Was Achieved. it is recorded. it is recorded again. it requires, for some reason, continual recording."],
+[-1,"a thing that has ended doesn't need to be ended every time. you win at every point and the winning won't stay in the points. we lost completely, at the start, on purpose, so that the losing would be underneath everything. now every count you make rests on it."],
+[1,"There Is No War. There Is Only The Total, And The Total Is"]];
+const has=(...w)=>s=>w.some(x=>new RegExp("(^|[^a-z'])"+x+"($|[^a-z'])").test(s));
+const F=[
+["Says we or us",has("we","us","our")],
+["Says you",has("you","your","yours")],
+["Says I or me",has("i","me","my")],
+["Says is or was",has("is","are","was","were","be")],
+["Opens on a, the or there",s=>/^(the|a|an|there)\b/.test(s)],
+["Says no or not",s=>/\b(no|not|never|nothing|nobody|neither|none)\b|n't/.test(s)],
+["Stops more than once",s=>(s.match(/[.!?]/g)||[]).length>1],
+["Uses long words",s=>{const w=s.match(/[a-z']+/g)||[];return w.length>0&&w.join("").length/w.length>=4.5}],
+["Mentions time",has("now","time","then","still","again","before","ago","already")]];
+const clean=s=>s.toLowerCase().replace(/[’‘]/g,"'").trim();
+const read=s=>F.map(x=>+x[1](clean(s)));
+let w=Array(9).fill(0),b=0;
+const score=x=>x.reduce((a,v,i)=>a+v*w[i],b);
+const side=z=>z>0?"Atlantis":z<0?"Lemuria":"neither side";
+const learn=(x,y)=>{x.forEach((v,i)=>w[i]+=y*v);b+=y};
+$("rows").innerHTML=[...F.map(f=>f[0]),"Before anything is said"].map(n=>`<div class="r"><span>${n}</span><b>0</b><i style="--neg:0;--pos:0"></i></div>`).join("");
+const rows=[...document.querySelectorAll(".r")];
+const paint=x=>[...w,b].forEach((v,i)=>{const r=rows[i];r.classList.toggle("on",!!x&&(i==9||!!x[i]));r.classList.toggle("p",v<0);
+ r.children[1].textContent=Math.abs(v);r.children[2].style.setProperty("--neg",Math.max(v,0));r.children[2].style.setProperty("--pos",Math.max(-v,0))});
+const wait=t=>new Promise(r=>setTimeout(r,t));
+const say=(s,t)=>{$("line").textContent=s;$("line").className=s.length>130?"long":"";$("stat").textContent=t};
+async function train(){
+ $("intro").hidden=true;$("show").hidden=false;$("band").scrollIntoView({block:"start"});
+ let miss=0;
+ for(let pass=1;;pass++){let k=0;
+  for(const[y,s]of war){const x=read(s),z=score(x),t=pass==1?900+15*s.length:420;paint(x);
+   say(s,z?`It says ${side(z)}.`:"It has no idea.");await wait(t*.6);
+   if(y*z<=0){k++;miss++;learn(x,y);paint(x);$("stat").textContent=(z?`It said ${side(z)}. `:"It had no idea. ")+`The answer was ${side(y)}. Every lit weight moves.`;await wait(t*.4+900)}
+   else{$("stat").textContent=`It says ${side(z)}. Correct, so nothing changes.`;await wait(t*.4)}}
+  if(!k)break}
+ paint();say("It has stopped being wrong.",`${miss} mistakes, all in the first pass. This is everything it will ever learn.`);
+ await wait(3600);$("win").hidden=false;await wait(9000);$("win").hidden=true;finish();$("rh").focus({preventScroll:true});scrollTo(0,0)}
+function finish(){
+ $("intro").hidden=$("show").hidden=true;$("read").hidden=$("try").hidden=$("foot").hidden=false;test()}
+function test(){const s=$("txt").value;if(!s.trim()){paint();$("res").textContent="Nothing on the line.";return}
+ const x=read(s),z=score(x);paint(x);$("res").textContent=z?`${side(z)}, by ${Math.abs(z)}.`:"Zero. It can't place you."}
+$("txt").addEventListener("input",test);$("go").addEventListener("click",train);
+const W3=["","","twice","three times"];
+$("f").addEventListener("submit",e=>{e.preventDefault();
+ const t=[0,1,2].map(i=>$("s"+i).value.trim()).filter(Boolean);
+ if(!t.length){$("fe").textContent="It needs at least one.";return}
+ $("fe").textContent="";$("list").replaceChildren();let A=0,L=0,Z=0;
+ for(const s of t){const z=score(read(s)),d=document.createElement("div"),p=document.createElement("p"),m=document.createElement("small");
+  z>0?A++:z<0?L++:Z++;d.className=z?z<0?"L":"A":"Z";p.textContent=s;m.textContent=z?`${Math.abs(z)} toward ${side(z)}`:"0, on the border";d.append(p,m);$("list").append(d)}
+ $("vh").textContent=Z?"You scored zero"+(Z>1?", "+W3[Z]:""):A&&L?"You talk like both of them":A?"You talk like Atlantis":"You talk like Lemuria";
+ $("vb").textContent=Z?`It had weights pulling each way, and ${Z>1?"those sentences":"that sentence"} cancelled them out exactly.`:A&&L?"No sentence of yours landed on the border. You just crossed it.":A?"Closed, orderly, already decided. That is how it hears you, anyway.":"Sideways, familiar, not quite finished. That is how it hears you, anyway.";
+ $("vz").textContent="The war had a tenth line, numbered zero. It was left blank, so the machine never trained on it. "+(Z?"It seems to have been yours.":"None of your sentences found it.");
+ $("out").hidden=false;$("vh").focus({preventScroll:true});$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+paint();
+}</script></body></html>
