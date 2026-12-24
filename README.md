@@ -50,6 +50,8 @@ After the training, the screen goes dark for nine seconds and nothing happens. W
 - **Right, Lemuria:** you sound familiar and still open.
 - **On the border:** you scored exactly zero, and it can't place you.
 
+Under each sentence you can see which of the nine questions got a yes, so you can work out why it landed there.
+
 The war has a tenth line, numbered zero. It was left blank, so the machine never trained on it. That is where the title comes from.
 
 ## Don't take it personally

@@ -41,6 +41,7 @@ form input{display:block;width:100%;max-width:62ch;min-height:48px;font:600 18px
 <style>
 #band{min-height:330px;display:flex;align-items:center}#band .in{width:100%}
 details{margin-top:18px;max-width:66ch}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}details h3{margin:14px 0 2px;font-size:19px}details p{margin:0}
+#how{margin:22px 0 0;font-size:15px;max-width:70ch}
 #line{font-size:clamp(22px,3.6vw,34px);line-height:1.2;font-weight:800;margin:0 0 .5em;max-width:34ch;text-wrap:pretty}
 #line.long{font-size:clamp(19px,2.6vw,25px);max-width:46ch}
 #stat{min-height:3em;margin:0}
@@ -71,6 +72,7 @@ textarea{width:100%;font:600 20px/1.35 "Rethink Sans",system-ui,sans-serif;paddi
 <div id="show" hidden><p id="line"></p><p id="stat" role="status"></p></div>
 <div id="try" hidden><label for="txt">Put a sentence on the line, in English</label>
 <textarea id="txt" maxlength="600">i am not on either side</textarea><p id="res" role="status"></p></div>
+<p id="how">Below, a lit dot means the answer is yes. The bar shows how much that question counts, and for which side. The last row is always lit: it is the way the machine leans before it has read anything.</p>
 </div></div>
 <div class="in" id="field"><div class="hd"><span>Atlantis</span><span>Lemuria</span></div><div id="rows"></div></div>
 <div id="foot" hidden><div class="in"><p>The word “I” ended with no weight at all. Neither side ever said it, so the machine learned nothing about anyone who does.</p>
@@ -78,8 +80,8 @@ textarea{width:100%;font:600 20px/1.35 "Rethink Sans",system-ui,sans-serif;paddi
 </section>
 
 <style>#win{position:fixed;inset:0;background:#050808;color:#8fa3a3;display:grid;place-items:center;z-index:9;text-align:center;padding:24px}
-#win p{animation:f 3s 1.5s forwards}@keyframes f{to{opacity:0}}</style>
-<div id="win" hidden><p role="status">Winter. Nothing happens for nine seconds.</p></div>
+#win p{animation:f 2.5s 3s forwards}@keyframes f{to{opacity:0}}</style>
+<div id="win" hidden><p role="status">Winter. Nothing happens for nine seconds. AI has had whole years like this.</p></div>
 
 <script>{
 const $=i=>document.getElementById(i);
@@ -139,10 +141,16 @@ $("f").addEventListener("submit",e=>{e.preventDefault();
  if(!t.length){$("fe").textContent="It needs at least one.";return}
  $("fe").textContent="";$("list").replaceChildren();let A=0,L=0,Z=0;
  for(const s of t){const z=score(read(s)),d=document.createElement("div"),p=document.createElement("p"),m=document.createElement("small");
-  z>0?A++:z<0?L++:Z++;d.className=z?z<0?"L":"A":"Z";p.textContent=s;m.textContent=z?`${Math.abs(z)} toward ${side(z)}`:"0, on the border";d.append(p,m);$("list").append(d)}
+  z>0?A++:z<0?L++:Z++;d.className=z?z<0?"L":"A":"Z";p.textContent=s;const yes=read(s).map((v,i)=>v?F[i][0][0].toLowerCase()+F[i][0].slice(1):"").filter(Boolean);
+  m.textContent=(z?`${Math.abs(z)} toward ${side(z)}. `:"0, on the border. ")+(yes.length?"Yes to: "+yes.join(", ")+".":"No to all nine questions.");d.append(p,m);$("list").append(d)}
  $("vh").textContent=Z?"You scored zero"+(Z>1?", "+W3[Z]:""):A&&L?"You talk like both of them":A?"You talk like Atlantis":"You talk like Lemuria";
  $("vb").textContent=Z?`It had weights pulling each way, and ${Z>1?"those sentences":"that sentence"} cancelled them out exactly.`:A&&L?"No sentence of yours landed on the border. You just crossed it.":A?"Closed, orderly, already decided. That is how it hears you, anyway.":"Sideways, familiar, not quite finished. That is how it hears you, anyway.";
  $("vz").textContent="The war had a tenth line, numbered zero. It was left blank, so the machine never trained on it. "+(Z?"It seems to have been yours.":"None of your sentences found it.");
  $("out").hidden=false;$("vh").focus({preventScroll:true});$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
-paint();
+// a new version reloads the page: put back a finished training and what was typed
+const hot=window.claude?.hot,ids=["s0","s1","s2","txt"];
+hot?.snapshot?.(()=>({done:!$("read").hidden,v:ids.map(i=>$(i).value)}));
+const back=d=>{if(!d?.done||!$("read").hidden)return;for(let k=1;k;){k=0;for(const[y,s]of war){const x=read(s);if(y*score(x)<=0){k++;learn(x,y)}}}
+ ids.forEach((i,n)=>$(i).value=d.v?.[n]??"");finish()};
+paint();hot?.ready?hot.ready(back):back(hot?.data);
 }</script></body></html>
